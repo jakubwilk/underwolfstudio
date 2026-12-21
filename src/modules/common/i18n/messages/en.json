@@ -165,16 +165,165 @@
     "label": "Case studies",
     "ariaLabel": "Case studies",
     "title": "How it works in practice",
-    "description": "An automation I can set up in your business too. This version handles the contact form on this page, so you can try it by sending a message.",
+    "description": "Solutions that run every day and that I can set up in your business too. You can try the inquiry handling by sending a message through the contact form on this page.",
     "columns": {
       "process": "Process",
       "before": "Before",
       "after": "After"
     },
     "badges": {
-      "own": "Live on this site"
+      "live": "Live on this site",
+      "own": "Own project"
+    },
+    "more": "See the case study",
+    "subpage": {
+      "breadcrumbLabel": "Breadcrumb",
+      "home": "Home",
+      "facts": "Key facts",
+      "details": "Project details",
+      "stack": "Technologies",
+      "gallery": "Screenshots",
+      "zoom": "Enlarge screenshot: {caption}",
+      "ctaButton": "Book a consultation"
     },
     "items": {
+      "mangetsuHub": {
+        "title": "AI knowledge base chatbot and app hub",
+        "problem": "The forum's rules are spread across many guides, so players keep asking the same questions and work out character progression costs by hand.",
+        "effect": "An AI chat answers questions from the guides, a planner calculates progression costs step by step, and a single Discord login gives access to the apps by role.",
+        "result": "",
+        "page": {
+          "metaTitle": "AI knowledge base chatbot (RAG): Mangetsu Hub | Underwolf Studio",
+          "metaDescription": "An AI chatbot that answers from a knowledge base (RAG), with hybrid search, an editor workflow, per-app roles and Discord login. A case study by Underwolf Studio.",
+          "ogHeadline": "AI knowledge base chatbot",
+          "category": "AI chatbot (RAG) · Web application",
+          "h1": "Mangetsu Hub: an AI chatbot that answers from a knowledge base",
+          "lead": "My own project for the community of Mangetsu, a role-playing forum. A single Discord login opens a hub of apps: an AI chat that answers questions about the rules from the forum's guides, a character progression planner and an admin panel with roles. It's the same setup a business needs for an AI assistant built on its own documentation.",
+          "keywords": [
+            "AI chatbot",
+            "RAG",
+            "AI knowledge base assistant",
+            "semantic search",
+            "hybrid search",
+            "pgvector",
+            "Next.js",
+            "web application",
+            "Discord login",
+            "role-based admin panel"
+          ],
+          "facts": [
+            {
+              "label": "Apps",
+              "value": "Guides (AI chat), Character planner"
+            },
+            {
+              "label": "Scope",
+              "value": "Design, frontend, backend, AI and deployment"
+            },
+            {
+              "label": "Users",
+              "value": "Closed community, Discord login"
+            },
+            {
+              "label": "Year",
+              "value": "2026"
+            }
+          ],
+          "sections": [
+            {
+              "title": "The challenge: knowledge spread across many threads",
+              "paragraphs": [
+                "The forum's rules, covering the setting, combat mechanics, character progression and rewards, are described across many guides. New players ask the same questions, and experienced players and admins answer them over and over. Working out what a character's progression costs and how to earn the points meant going through price lists by hand.",
+                "Businesses have the same problem: procedures, policies and documentation exist, but nobody has time to search them, so the questions keep landing on the same people."
+              ],
+              "points": []
+            },
+            {
+              "title": "The solution: an app hub with a single login",
+              "paragraphs": [
+                "Instead of separate tools, there is one web application in which every mini-app has its own roles. Users only see the tiles they have access to."
+              ],
+              "points": [
+                "Guides: an AI chat answers questions about the rules using only the forum's guides. Next to the chat is a list of documents by category, linking to the source threads.",
+                "Character planner: a step-by-step progression plan with its cost in Experience Points and the ways to earn them. Code calculates it, with no AI, so the result is always the same.",
+                "Admin panel: separate roles for every app, new accounts waiting for approval, and shared announcements.",
+                "Discord login (OAuth), with no passwords to remember."
+              ]
+            },
+            {
+              "title": "How the AI knowledge base chatbot (RAG) works",
+              "paragraphs": [
+                "RAG (Retrieval-Augmented Generation) means the language model doesn't answer from memory but from document fragments picked for the question. Answer quality therefore depends mostly on whether search finds the right fragment."
+              ],
+              "points": [
+                "Hybrid search combines three methods: full-text search, character similarity (typos and Polish word forms) and embeddings, which search by meaning. Reciprocal Rank Fusion merges the results.",
+                "Documents are split into fragments that keep their section structure. The model gets a whole section within a fixed character budget, not a cut-off piece of text.",
+                "A synonym list translates the users' words into the documents' vocabulary, e.g. “posts” and “turns” into “rounds”.",
+                "The assistant takes facts only from the documents and says plainly what they don't cover instead of guessing.",
+                "Answers stream live, word by word. If the main model fails before the first word, a fallback model answers."
+              ]
+            },
+            {
+              "title": "A knowledge base run by editors",
+              "paragraphs": [
+                "The assistant's content isn't hard-coded. Editors manage it themselves, and an admin decides what goes into the knowledge base."
+              ],
+              "points": [
+                "A new document is a link to a forum thread or a Markdown file with a preview in the editor. Errors show up straight away, before approval.",
+                "Editors' changes wait for approval from an admin, who sees exactly what will go into the knowledge base.",
+                "Forum threads are converted to Markdown without AI, so the result is repeatable. An external automation regularly syncs them with the forum.",
+                "A document is reprocessed only when its content has changed, and a search test shows whether a settings change made results worse."
+              ]
+            },
+            {
+              "title": "Security and cost control",
+              "paragraphs": [
+                "An AI chat open to users has to withstand abuse and can't run up unpredictable bills."
+              ],
+              "points": [
+                "A classifier checks every message. Attempts to override the instructions (prompt injection) and questions in other languages are rejected before they reach the main model.",
+                "A daily query limit per user and app is reserved before the paid model call, so parallel requests can't get around it.",
+                "Only their owner can see conversations. Admin rights can only be granted directly in the database, not through the interface.",
+                "Every data change checks where the request came from, and session cookies are isolated from other apps on the same domain."
+              ]
+            },
+            {
+              "title": "What this means for your business",
+              "paragraphs": [
+                "The same setup works in a business: an AI assistant answers employees or customers from your policies, procedures, offer or technical documentation, and you decide what's in the knowledge base and who can use it."
+              ],
+              "points": [
+                "An internal assistant for your team: procedures, onboarding, questions for HR and IT.",
+                "A customer assistant on your website or in a portal: answers based on your offer and FAQ, with a cost limit.",
+                "Login with company accounts (e.g. Google or Microsoft) and roles instead of Discord.",
+                "A knowledge base updated automatically from wherever your documents already live."
+              ]
+            }
+          ],
+          "screenshots": {
+            "hub": {
+              "alt": "Mangetsu Hub home screen with tiles for the Guides and Character planner apps",
+              "caption": "After logging in with Discord, users only see the apps they have a role in."
+            },
+            "chat": {
+              "alt": "The Guides AI chat answering a question about curse levels, next to the list of knowledge base documents",
+              "caption": "The AI chat answers from the forum’s guides. Next to it: the documents with links to their sources and the daily query limit."
+            },
+            "sources": {
+              "alt": "Dialog for adding a knowledge base source: a forum thread link or a Markdown file",
+              "caption": "An editor submits a new source as a thread link or a Markdown file. The change waits for an admin’s approval."
+            },
+            "planner": {
+              "alt": "Character planner with a progression step, its cost in Experience Points and three ways to earn the missing points",
+              "caption": "The planner calculates each step’s cost in Experience Points and shows how to earn the missing points."
+            }
+          },
+          "cta": {
+            "title": "Need an AI assistant built on your own documents?",
+            "body": "Tell me where the knowledge comes from and who should use it. I'll reply with a proposed scope and a quote."
+          }
+        }
+      },
       "inquiries": {
         "title": "Handling customer inquiries",
         "problem": "Someone has to read, assess and answer every inquiry, while the customer waits for a reply.",
