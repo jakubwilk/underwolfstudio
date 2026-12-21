@@ -1,7 +1,9 @@
 'use client';
 
 import { Anchor, Box } from '@mantine/core';
+import { useParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import type { ComponentProps } from 'react';
 
 import { Link, usePathname } from '../i18n/navigation';
 import { routing } from '../i18n/routing';
@@ -10,7 +12,11 @@ import { routing } from '../i18n/routing';
 export function LanguageSwitcher({ className = '' }: { className?: string }) {
   const t = useTranslations('nav');
   const locale = useLocale();
+  // The route template, e.g. `/case-studies/[slug]`, filled in with the current
+  // params, so a subpage links to its own translation (`/en/case-studies/…`).
   const pathname = usePathname();
+  const params = useParams();
+  const href = { pathname, params: params ?? {} } as ComponentProps<typeof Link>['href'];
   const target = routing.locales.find((l) => l !== locale) ?? routing.defaultLocale;
 
   return (
@@ -24,7 +30,7 @@ export function LanguageSwitcher({ className = '' }: { className?: string }) {
       <span aria-hidden="true"> / </span>
       <Anchor
         component={Link}
-        href={pathname}
+        href={href}
         locale={target}
         hrefLang={target}
         aria-label={t('switchToLabel')}

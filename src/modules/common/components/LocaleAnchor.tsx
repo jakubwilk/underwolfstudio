@@ -1,14 +1,15 @@
 'use client';
 
 import { Anchor, type AnchorProps } from '@mantine/core';
-import type { ReactNode } from 'react';
+import type { ComponentProps, MouseEventHandler, ReactNode } from 'react';
 
 import { Link } from '../i18n/navigation';
-import type { AppPathname } from '../i18n/routing';
 
 interface LocaleAnchorProps extends AnchorProps {
-  href: AppPathname;
+  // A route, optionally with params or a hash, e.g. `{ pathname: '/', hash: 'contact' }`.
+  href: ComponentProps<typeof Link>['href'];
   children: ReactNode;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
 // Mantine Anchor rendered as a locale-aware link. A client component, since
