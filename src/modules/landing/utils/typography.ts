@@ -24,4 +24,8 @@ export const SMALL_CLASS = 'm-0';
 export const META = { fz: '12px' } as const;
 export const META_CLASS = 'm-0 font-mono';
 
+// Small outlined mono tag, e.g. a case study's "Własny projekt".
+export const BADGE = { fz: '11px' } as const;
+export const BADGE_CLASS = `${META_CLASS} uppercase tracking-[0.06em] px-2! py-1! rounded border border-(--accent) text-(--accent-light)`;
+
 export const BUTTON_FZ = '15px';
