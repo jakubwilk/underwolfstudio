@@ -10,6 +10,9 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.{test,spec}.{ts,tsx}'],
+    // next-intl imports `next/navigation` without an extension, which Node's
+    // ESM resolver can't find in the `next` package; bundling it lets Vite resolve it.
+    server: { deps: { inline: ['next-intl'] } },
     coverage: {
       reporter: ['text', 'json', 'html'],
     },

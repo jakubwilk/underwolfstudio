@@ -10,6 +10,7 @@ export const routing = defineRouting({
   localeDetection: false,
   pathnames: {
     '/': '/',
+    '/case-studies/[slug]': { pl: '/realizacje/[slug]', en: '/case-studies/[slug]' },
   },
 });
 

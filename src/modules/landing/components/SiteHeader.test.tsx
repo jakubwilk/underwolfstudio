@@ -1,17 +1,11 @@
 import userEvent from '@testing-library/user-event';
-import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { render, screen, within } from '@/test/render';
 
 import { SiteHeader } from './SiteHeader';
 
-vi.mock('@/modules/common/i18n/navigation', () => ({
-  usePathname: () => '/',
-  Link: ({ locale, ...props }: ComponentProps<'a'> & { locale: string }) => (
-    <a data-locale={locale} {...props} />
-  ),
-}));
+vi.mock('@/modules/common/i18n/navigation', () => import('@/test/navigation'));
 
 describe('SiteHeader', () => {
   it('links to every section from the main navigation', () => {
@@ -43,6 +37,17 @@ describe('SiteHeader', () => {
       'data-locale',
       'en',
     );
+  });
+
+  it('leads the links back to the home page sections from a subpage', () => {
+    render(<SiteHeader onHome={false} />);
+    const nav = screen.getByRole('navigation', { name: 'Nawigacja główna' });
+    expect(within(nav).getByRole('link', { name: 'Usługi' })).toHaveAttribute('href', '/#services');
+    expect(screen.getByRole('link', { name: 'Umów konsultację' })).toHaveAttribute(
+      'href',
+      '/#contact',
+    );
+    expect(screen.getByRole('link', { name: 'Underwolf Studio' })).toHaveAttribute('href', '/');
   });
 
   it('opens the menu drawer from the burger button', async () => {

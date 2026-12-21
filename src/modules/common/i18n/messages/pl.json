@@ -165,16 +165,165 @@
     "label": "Realizacje",
     "ariaLabel": "Realizacje",
     "title": "Jak to działa w praktyce",
-    "description": "Automatyzacja, którą mogę wdrożyć także w Twojej firmie. Ta wersja obsługuje formularz kontaktowy na tej stronie, więc możesz ją sprawdzić, wysyłając wiadomość.",
+    "description": "Rozwiązania, które działają na co dzień i które mogę wdrożyć także w Twojej firmie. Obsługę zapytań sprawdzisz, wysyłając wiadomość przez formularz na tej stronie.",
     "columns": {
       "process": "Proces",
       "before": "Przed",
       "after": "Po"
     },
     "badges": {
-      "own": "Działa na tej stronie"
+      "live": "Działa na tej stronie",
+      "own": "Własny projekt"
+    },
+    "more": "Zobacz realizację",
+    "subpage": {
+      "breadcrumbLabel": "Ścieżka nawigacji",
+      "home": "Strona główna",
+      "facts": "Najważniejsze informacje",
+      "details": "Opis projektu",
+      "stack": "Technologie",
+      "gallery": "Zrzuty ekranu",
+      "zoom": "Powiększ zrzut: {caption}",
+      "ctaButton": "Umów konsultację"
     },
     "items": {
+      "mangetsuHub": {
+        "title": "Chatbot AI na bazie wiedzy i hub aplikacji",
+        "problem": "Zasady forum są rozproszone w wielu poradnikach, więc gracze w kółko pytają o to samo, a koszt rozwoju postaci liczą ręcznie.",
+        "effect": "Czat AI odpowiada na pytania na podstawie poradników, planer liczy koszt rozwoju krok po kroku, a jedno logowanie przez Discord daje dostęp do aplikacji według ról.",
+        "result": "",
+        "page": {
+          "metaTitle": "Chatbot AI na bazie wiedzy (RAG): Mangetsu Hub | Underwolf Studio",
+          "metaDescription": "Chatbot AI, który odpowiada na podstawie bazy wiedzy (RAG), z wyszukiwaniem hybrydowym, panelem redaktorów, rolami i logowaniem przez Discord. Realizacja Underwolf Studio.",
+          "ogHeadline": "Chatbot AI na bazie wiedzy",
+          "category": "Chatbot AI (RAG) · Aplikacja internetowa",
+          "h1": "Mangetsu Hub: chatbot AI, który odpowiada na podstawie bazy wiedzy",
+          "lead": "Własny projekt dla społeczności forum fabularnego Mangetsu. Jedno logowanie przez Discord otwiera hub aplikacji: czat AI odpowiadający na pytania o zasady na podstawie poradników forum, planer rozwoju postaci i panel administracyjny z rolami. To ten sam układ, którego firma potrzebuje do asystenta AI opartego na własnej dokumentacji.",
+          "keywords": [
+            "chatbot AI",
+            "RAG",
+            "asystent AI na bazie wiedzy",
+            "wyszukiwanie semantyczne",
+            "wyszukiwanie hybrydowe",
+            "pgvector",
+            "Next.js",
+            "aplikacja internetowa",
+            "logowanie przez Discord",
+            "panel administracyjny z rolami"
+          ],
+          "facts": [
+            {
+              "label": "Aplikacje",
+              "value": "Poradniki (czat AI), Planer postaci"
+            },
+            {
+              "label": "Zakres",
+              "value": "Projekt, frontend, backend, AI i wdrożenie"
+            },
+            {
+              "label": "Użytkownicy",
+              "value": "Zamknięta społeczność, logowanie przez Discord"
+            },
+            {
+              "label": "Rok",
+              "value": "2026"
+            }
+          ],
+          "sections": [
+            {
+              "title": "Wyzwanie: wiedza rozproszona w wielu wątkach",
+              "paragraphs": [
+                "Zasady forum, czyli realia świata, mechanika walki, rozwój postaci i nagrody, są opisane w wielu poradnikach. Nowi gracze zadają te same pytania, a doświadczeni gracze i administracja odpowiadają na nie w kółko. Policzenie, ile kosztuje rozwój postaci i jak zdobyć potrzebne punkty, wymagało ręcznego przeglądania cenników.",
+                "To ten sam problem, który mają firmy: procedury, regulaminy i dokumentacja istnieją, ale nikt nie ma czasu ich przeszukiwać, więc pytania trafiają wciąż do tych samych osób."
+              ],
+              "points": []
+            },
+            {
+              "title": "Rozwiązanie: hub aplikacji z jednym logowaniem",
+              "paragraphs": [
+                "Zamiast osobnych narzędzi powstała jedna aplikacja internetowa, w której każda mini-aplikacja ma własne role. Użytkownik widzi tylko te kafelki, do których ma dostęp."
+              ],
+              "points": [
+                "Poradniki: czat AI odpowiada na pytania o zasady wyłącznie na podstawie poradników forum. Obok czatu jest lista dokumentów według kategorii z linkami do źródłowych wątków.",
+                "Planer postaci: plan rozwoju krok po kroku z kosztem w Punktach Doświadczenia i sposobami ich zdobycia. Liczy go kod, bez AI, więc wynik jest zawsze taki sam.",
+                "Panel administracyjny: role osobne dla każdej aplikacji, nowe konta czekające na zatwierdzenie i wspólne ogłoszenia.",
+                "Logowanie przez Discord (OAuth), bez haseł do zapamiętania."
+              ]
+            },
+            {
+              "title": "Jak działa chatbot AI na bazie wiedzy (RAG)",
+              "paragraphs": [
+                "RAG (Retrieval-Augmented Generation) oznacza, że model językowy nie odpowiada z pamięci, tylko na podstawie fragmentów dokumentów dobranych do pytania. Jakość odpowiedzi zależy więc przede wszystkim od tego, czy wyszukiwanie znajdzie właściwy fragment."
+              ],
+              "points": [
+                "Wyszukiwanie hybrydowe łączy trzy metody: pełnotekstową, podobieństwo znaków (literówki i odmiana polskich słów) oraz embeddingi, czyli wyszukiwanie po znaczeniu. Wyniki łączy metoda Reciprocal Rank Fusion.",
+                "Dokumenty są dzielone na fragmenty z zachowaniem struktury sekcji. Do modelu trafia cała sekcja w ustalonym budżecie znaków, a nie urwany kawałek tekstu.",
+                "Słownik synonimów tłumaczy język użytkowników na słownictwo dokumentów, np. „posty” i „tury” na „kolejki”.",
+                "Asystent podaje fakty wyłącznie z dokumentów i wprost mówi, czego w nich nie ma, zamiast zgadywać.",
+                "Odpowiedź pojawia się na żywo, słowo po słowie. Gdy model główny zawiedzie przed pierwszym słowem, odpowiada model zapasowy."
+              ]
+            },
+            {
+              "title": "Baza wiedzy pod kontrolą redaktorów",
+              "paragraphs": [
+                "Treść asystenta nie jest zaszyta w kodzie. Redaktorzy zarządzają nią sami, a administrator decyduje, co trafia do bazy."
+              ],
+              "points": [
+                "Nowy dokument to link do wątku forum albo plik Markdown z podglądem w edytorze. Błędy widać od razu, jeszcze przed akceptacją.",
+                "Zmiany redaktorów czekają na akceptację administratora, który widzi dokładnie to, co trafi do bazy.",
+                "Wątki forum są zamieniane na Markdown bez AI, więc wynik jest powtarzalny. Zewnętrzna automatyzacja regularnie synchronizuje je z forum.",
+                "Dokument jest przeliczany tylko wtedy, gdy jego treść się zmieniła, a test wyszukiwania pokazuje, czy zmiana w ustawieniach nie pogorszyła wyników."
+              ]
+            },
+            {
+              "title": "Bezpieczeństwo i kontrola kosztów",
+              "paragraphs": [
+                "Czat AI otwarty dla użytkowników musi być odporny na nadużycia i nie może generować nieprzewidywalnych rachunków."
+              ],
+              "points": [
+                "Każdą wiadomość sprawdza klasyfikator. Próby przejęcia instrukcji (prompt injection) i pytania w innym języku są odrzucane, zanim trafią do głównego modelu.",
+                "Dzienny limit zapytań na użytkownika i aplikację jest rezerwowany przed płatnym wywołaniem modelu, więc równoległe zapytania go nie ominą.",
+                "Rozmowy widzi tylko ich właściciel. Uprawnienia administratora można nadać wyłącznie bezpośrednio w bazie danych, nie przez interfejs.",
+                "Każda zmiana danych sprawdza pochodzenie żądania, a ciasteczka sesji są odizolowane od innych aplikacji w tej samej domenie."
+              ]
+            },
+            {
+              "title": "Co to znaczy dla Twojej firmy",
+              "paragraphs": [
+                "Ten sam układ sprawdza się w firmie: asystent AI odpowiada pracownikom albo klientom na podstawie regulaminów, procedur, oferty czy dokumentacji technicznej, a Ty decydujesz, co jest w bazie wiedzy i kto ma do niej dostęp."
+              ],
+              "points": [
+                "Wewnętrzny asystent dla zespołu: procedury, wdrażanie nowych osób, pytania do kadr i działu IT.",
+                "Asystent dla klientów na stronie albo w panelu: odpowiedzi na podstawie oferty i FAQ, z limitem kosztów.",
+                "Logowanie kontem firmowym (np. Google albo Microsoft) i role zamiast Discorda.",
+                "Baza wiedzy aktualizowana automatycznie z miejsc, w których dokumenty już są."
+              ]
+            }
+          ],
+          "screenshots": {
+            "hub": {
+              "alt": "Ekran główny Mangetsu Hub z kafelkami aplikacji Poradniki i Planer postaci",
+              "caption": "Po zalogowaniu przez Discord użytkownik widzi tylko aplikacje, do których ma rolę."
+            },
+            "chat": {
+              "alt": "Czat AI Poradników z odpowiedzią na pytanie o poziomy klątw i listą dokumentów bazy wiedzy",
+              "caption": "Czat AI odpowiada na podstawie poradników forum. Obok lista dokumentów z linkami do źródeł i dzienny limit zapytań."
+            },
+            "sources": {
+              "alt": "Okno dodawania źródła do bazy wiedzy: link do wątku forum albo plik Markdown",
+              "caption": "Redaktor zgłasza nowe źródło linkiem do wątku albo plikiem Markdown. Zmiana czeka na akceptację administratora."
+            },
+            "planner": {
+              "alt": "Planer postaci z krokiem rozwoju, kosztem w PD i trzema sposobami zdobycia brakujących punktów",
+              "caption": "Planer liczy koszt każdego kroku w Punktach Doświadczenia i pokazuje, jak zdobyć brakujące punkty."
+            }
+          },
+          "cta": {
+            "title": "Potrzebujesz asystenta AI na bazie własnych dokumentów?",
+            "body": "Napisz, skąd pochodzi wiedza i kto ma z niej korzystać. Odpowiem z propozycją zakresu i wyceną."
+          }
+        }
+      },
       "inquiries": {
         "title": "Obsługa zapytań od klientów",
         "problem": "Każde zapytanie ktoś musi przeczytać, ocenić i na nie odpisać, a klient czeka na odpowiedź.",

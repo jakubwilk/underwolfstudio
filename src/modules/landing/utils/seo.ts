@@ -1,4 +1,5 @@
 import { MESSAGES } from '@/modules/common/i18n/messages';
+import { getPathname } from '@/modules/common/i18n/navigation';
 import type { AppLocale } from '@/modules/common/i18n/routing';
 import {
   BRAND_LOGO_MARK,
@@ -9,7 +10,13 @@ import {
   SITE_URL,
 } from '@/modules/common/utils/site';
 
-import { CASE_STUDIES } from './caseStudies';
+import {
+  CASE_STUDIES,
+  caseStudyHref,
+  getCaseStudyPageContent,
+  screenshotSrc,
+  type CaseStudyWithPage,
+} from './caseStudies';
 import { INDUSTRY_KEYS, SEO_SERVICE_KEYS } from './services';
 
 // Plain-language facts shared by the JSON-LD and llms.txt, so search engines
@@ -18,7 +25,7 @@ import { INDUSTRY_KEYS, SEO_SERVICE_KEYS } from './services';
 const LOCATION = 'Warsaw, Poland';
 const FOUNDED = '2026';
 
-const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/#founder`;
 
 // What the studio offers: the automations from the page plus AI agents and
@@ -80,6 +87,57 @@ export function buildJsonLd(locale: AppLocale) {
   };
 }
 
+// Absolute URL of a case study subpage in the given language.
+export function caseStudyUrl(slug: string, locale: AppLocale) {
+  return `${SITE_URL}${getPathname({ href: caseStudyHref(slug), locale })}`;
+}
+
+// JSON-LD of a case study subpage: the project as a CreativeWork by the studio,
+// plus breadcrumbs (home › case studies › project) for search results.
+export function buildCaseStudyJsonLd({ key, page }: CaseStudyWithPage, locale: AppLocale) {
+  const messages = MESSAGES[locale];
+  const content = getCaseStudyPageContent(locale, key);
+  const url = caseStudyUrl(page.slug, locale);
+  const home = `${SITE_URL}${getPathname({ href: '/', locale })}`.replace(/\/$/, '');
+  const name = messages.caseStudies.items[key].title;
+  // The full studio node lives on the home page; this is enough to identify it.
+  const studio = {
+    '@type': 'ProfessionalService',
+    '@id': ORGANIZATION_ID,
+    name: SITE_NAME,
+    url: SITE_URL,
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CreativeWork',
+        '@id': `${url}#work`,
+        name: content?.h1 ?? name,
+        headline: content?.h1 ?? name,
+        description: content?.metaDescription,
+        url,
+        inLanguage: locale,
+        keywords: content?.keywords.join(', '),
+        ...(page.screenshots.length > 0 && {
+          image: page.screenshots.map(({ file }) => `${SITE_URL}${screenshotSrc(page.slug, file)}`),
+        }),
+        author: studio,
+        publisher: studio,
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { name: messages.caseStudies.subpage.home, item: home },
+          { name: messages.caseStudies.label, item: `${home}#case-studies` },
+          { name, item: url },
+        ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+      },
+    ],
+  };
+}
+
 // Serialised for a <script> tag; `<` is escaped so the payload can't close it.
 export function serializeJsonLd(data: object) {
   return JSON.stringify(data).replace(/</g, '\\u003c');
@@ -102,9 +160,11 @@ export function buildLlmsTxt() {
     '',
     '## Case studies',
     '',
-    ...CASE_STUDIES.map((key) => {
+    ...CASE_STUDIES.map(({ key, badge, page }) => {
       const study = caseStudies.items[key];
-      return `- **${study.title}** (in use at ${SITE_NAME}): ${study.problem} ${study.effect}`;
+      const title = page ? `[${study.title}](${caseStudyUrl(page.slug, 'en')})` : study.title;
+      const status = badge === 'live' ? `in use at ${SITE_NAME}` : 'own project';
+      return `- **${title}** (${status}): ${study.problem} ${study.effect}`;
     }),
     '',
     '## Pricing',

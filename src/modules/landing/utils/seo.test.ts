@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { buildJsonLd, buildLlmsTxt, serializeJsonLd } from './seo';
+import { getCaseStudyBySlug } from './caseStudies';
+import {
+  buildCaseStudyJsonLd,
+  buildJsonLd,
+  buildLlmsTxt,
+  caseStudyUrl,
+  serializeJsonLd,
+} from './seo';
 
 describe('buildJsonLd', () => {
   const [organization, person, website] = buildJsonLd('pl')['@graph'];
@@ -38,6 +45,41 @@ describe('buildJsonLd', () => {
   });
 });
 
+describe('caseStudyUrl', () => {
+  it('uses the translated path of each language', () => {
+    expect(caseStudyUrl('mangetsu-hub', 'pl')).toBe(
+      'https://underwolfstudio.com/realizacje/mangetsu-hub',
+    );
+    expect(caseStudyUrl('mangetsu-hub', 'en')).toBe(
+      'https://underwolfstudio.com/en/case-studies/mangetsu-hub',
+    );
+  });
+});
+
+describe('buildCaseStudyJsonLd', () => {
+  const study = getCaseStudyBySlug('mangetsu-hub');
+  if (!study) throw new Error('missing case study');
+  const [work, breadcrumbs] = buildCaseStudyJsonLd(study, 'pl')['@graph'];
+
+  it('describes the project as a work of the studio', () => {
+    expect(work).toMatchObject({
+      '@type': 'CreativeWork',
+      url: 'https://underwolfstudio.com/realizacje/mangetsu-hub',
+      inLanguage: 'pl',
+      author: { '@id': 'https://underwolfstudio.com/#organization' },
+      keywords: expect.stringContaining('RAG'),
+    });
+  });
+
+  it('lists the breadcrumbs from the home page to the project', () => {
+    expect(breadcrumbs.itemListElement?.map(({ position, item }) => [position, item])).toEqual([
+      [1, 'https://underwolfstudio.com'],
+      [2, 'https://underwolfstudio.com#case-studies'],
+      [3, 'https://underwolfstudio.com/realizacje/mangetsu-hub'],
+    ]);
+  });
+});
+
 describe('serializeJsonLd', () => {
   it('escapes "<" so the payload cannot close its script tag', () => {
     const json = serializeJsonLd({ text: '</script>' });
@@ -61,6 +103,9 @@ describe('buildLlmsTxt', () => {
     expect(text).toContain('**Custom web applications**');
     expect(text).toContain('accounting firms, law firms, service businesses');
     expect(text).toContain('**Handling customer inquiries** (in use at Underwolf Studio)');
+    expect(text).toContain(
+      '**[AI knowledge base chatbot and app hub](https://underwolfstudio.com/en/case-studies/mangetsu-hub)** (own project)',
+    );
     expect(text).not.toMatch(/demo/i);
     expect(text).toContain('Every implementation is priced individually.');
     expect(text).toContain('(mailto:biznes@underwolfstudio.com)');

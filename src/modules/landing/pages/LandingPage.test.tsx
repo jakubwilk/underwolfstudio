@@ -1,16 +1,10 @@
-import type { ComponentProps } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { render, screen, within } from '@/test/render';
 
 import { LandingPage } from './LandingPage';
 
-vi.mock('@/modules/common/i18n/navigation', () => ({
-  usePathname: () => '/',
-  Link: ({ locale, ...props }: ComponentProps<'a'> & { locale?: string }) => (
-    <a data-locale={locale} {...props} />
-  ),
-}));
+vi.mock('@/modules/common/i18n/navigation', () => import('@/test/navigation'));
 
 describe('LandingPage', () => {
   it('renders the sections in order inside the main landmark', () => {
